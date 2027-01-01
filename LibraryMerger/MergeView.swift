@@ -16,6 +16,7 @@ struct MergeView: View {
 
     @State private var isMerging: Bool = false
     @StateObject private var mergeProgress = MergeProgress()
+    @State private var showFormatMismatch = false
     @State private var showError: Bool = false
     @State private var errorMessage: String = ""
     @State private var showMergeConflictSheet: Bool = false
@@ -42,6 +43,11 @@ struct MergeView: View {
             }
             .font(.title2)
             .padding()
+            .alert("Incompatible backups", isPresented: $showFormatMismatch) {
+                Button("OK", role: .cancel) {}
+            } message: {
+                Text("mergeView.differentBackupFormats")
+            }
             .sheet(isPresented: $showError) {
                 ErrorView(error: $errorMessage)
             }
@@ -78,6 +84,10 @@ struct MergeView: View {
         defer { isMerging = false }
         do {
             try await mergerController.merge(reset: reset, progress: mergeProgress)
+        } catch MergeError.differentBackupFormats {
+            mergeProgress.percent = 0
+            showFormatMismatch = true
+            return false
         } catch MergeError.mergeConflict {
             DispatchQueue.main.asyncAfter(deadline: .now() + 1) {
                 showMergeConflictSheet.toggle()

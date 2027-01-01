@@ -78,6 +78,8 @@ If you see this, I'd really appreciate it if you could send me the backup at lib
 Make sure to use the latest version of this app. If you already do, please wait a couple more days until I was able to add support for the latest version JW Library. Thank you for your patience 😊";
 "backupIncompatibleView.tooOld" = "The version of the backup you are trying to import is not supported anymore.
 Make sure to export the backup using the latest version of JW Library.";
+"Incompatible backups" = "Incompatible backups";
+"mergeView.differentBackupFormats" = "Make sure both devices use the same version of JW Library. Then create a new backup on each device and try again.";
 "backupIncompatibleView.unknown" = "The backup you are trying to import is not compatible.";
 
 // Legal Notice
