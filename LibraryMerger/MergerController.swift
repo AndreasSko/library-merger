@@ -58,6 +58,7 @@ class MergeProgress: ObservableObject {
 enum MergeError: Error {
     case notInitialized(message: String)
     case mergeConflict
+    case differentBackupFormats
     case noConflicts
     case error(message: String)
 }
@@ -260,6 +261,9 @@ class MergerController: ObservableObject {
             await progress.update(status: "Done", percent: 100)
             addBreadcrumb("merge.complete")
         } catch {
+            if stage == "init" && dbWrapper.backupVersionsDiffer() {
+                throw MergeError.differentBackupFormats
+            }
             if error.localizedDescription.starts(with: "There were conflicts while trying to merge") {
                 addBreadcrumb("merge.conflicts", data: ["stage": stage])
                 throw MergeError.mergeConflict

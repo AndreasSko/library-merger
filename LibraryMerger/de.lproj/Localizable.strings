@@ -194,6 +194,8 @@ Wenn du diese Meldung siehst, würde ich mich sehr freuen, wenn du mir das Backu
 Stelle sicher, dass du die neueste Version dieser App nutzt. Wenn das schon so ist, warte bitte noch ein paar Tage bis ich die Möglichkeit hatte, die App zu aktualisieren. Vielen Dank für deine Geduld 😊";
 "backupIncompatibleView.tooOld" = "Die Backup Version wird nicht mehr unterstützt.
 Stelle sicher, dass du für den Export des Backups die neueste Version von JW Library nutzt.";
+"Incompatible backups" = "Inkompatible Backups";
+"mergeView.differentBackupFormats" = "Stelle sicher, dass auf beiden Geräten dieselbe Version von JW Library installiert ist. Erstelle dann auf jedem Gerät ein neues Backup und versuche es erneut.";
 "backupIncompatibleView.unknown" = "Das Backup wird nicht unterstützt.";
 
 // Legal Notice

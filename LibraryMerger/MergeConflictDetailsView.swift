@@ -111,8 +111,11 @@ struct NoteDetail: View {
 
     func formatDate(_ dateString: String) -> String {
         let parser = DateFormatter()
-        parser.dateFormat = "yyyy-MM-dd'T'HH:mm:ssZZZZZ"
-        let parsed = parser.date(from: dateString) ?? Date()
+        parser.locale = Locale(identifier: "en_US_POSIX")
+        parser.dateFormat = dateString.contains(".")
+            ? "yyyy-MM-dd'T'HH:mm:ss.SSSZZZZZ"
+            : "yyyy-MM-dd'T'HH:mm:ssZZZZZ"
+        guard let parsed = parser.date(from: dateString) else { return dateString }
 
         let formatter = DateFormatter()
         formatter.dateStyle = .long

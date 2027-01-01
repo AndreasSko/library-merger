@@ -61,6 +61,10 @@ Database structs so they can be used with Gomobile.
 - (nonnull instancetype)init;
 @property (nonatomic) NSString* _Nonnull tempDir;
 /**
+ * BackupVersionsDiffer lets the app show localized guidance for a mismatched pair.
+ */
+- (BOOL)backupVersionsDiffer;
+/**
  * Close releases temporary files after export or cancellation.
  */
 - (BOOL)close:(NSError* _Nullable* _Nullable)error;
